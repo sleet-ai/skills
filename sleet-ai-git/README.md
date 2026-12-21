@@ -1,6 +1,6 @@
 # sleet-ai-git
 
-house git conventions for sleet-ai work.
+house git conventions for sleet-ai
 
 see [SKILL.md](./SKILL.md)
 
