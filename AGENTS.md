@@ -6,7 +6,7 @@ skills by/for sleet-ai
 # list
 bunx skills add sleet-ai/skills --list
 # install
-bunx skills add sleet-ai/skills
+bunx skills add sleet-ai/skills --skill '*' --agent '*' --global -y
 ```
 
 ============================
