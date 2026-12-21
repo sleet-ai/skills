@@ -6,6 +6,6 @@ skills by/for sleet-ai
 bunx skills add sleet-ai/skills
 ```
 
-=====================
+============================
 <br/>
 copyright 2026 by sleet.near
