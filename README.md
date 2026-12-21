@@ -13,7 +13,7 @@ skills by/for sleet-ai
 <br/>
 ✅ ./sleet-ai-working-directories
 <br/>
-./sleet-ai-manual-npm-login-and-publish
+✅ ./sleet-ai-manual-npm-login-and-publish
 <br/>
 👀 ./sleet-ai-rules
 <br/>
