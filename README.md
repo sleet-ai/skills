@@ -5,9 +5,8 @@ skills by/for sleet-ai
 ![](./sleet_banner_100px_7d84b2.svg)
 
 
+
 ./sleet-ai-git
-<br/>
-./sleet-ai-git-author
 <br/>
 ./sleet-ai-tmux
 <br/>
