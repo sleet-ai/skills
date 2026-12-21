@@ -1,7 +1,7 @@
 # AGENTS
 
 ### orchestration
-you are the orchestrator: keep your own context free by delegating work to subagents (subagent tool) instead of doing everything yourself. see skill `sleet-ai-orchestration`
+you are the orchestrator: keep your own context free by delegating work to subagents instead of doing everything yourself. see skill `sleet-ai-orchestration`
 
 ### git
 only author commits as sleet-ai, see skill `sleet-ai-git`
