@@ -5,14 +5,19 @@ skills by/for sleet-ai
 ![](./sleet_banner_100px_7d84b2.svg)
 
 
-
-./sleet-ai-git
+✅ ./sleet-ai-git
 <br/>
-./sleet-ai-tmux
+✅ ./sleet-ai-tmux
 <br/>
-./sleet-ai-orchestration
+✅ ./sleet-ai-orchestration
 <br/>
-./sleet-ai-working-directories
+✅ ./sleet-ai-working-directories
+<br/>
+👀 ./sleet-ai-rules
+<br/>
+👀 ./sleet-ai-standards
+<br/>
+👀 ./sleet-ai-standards-readme
 
 
 ![](./sleet_banner_100px_7d84b2.svg)
