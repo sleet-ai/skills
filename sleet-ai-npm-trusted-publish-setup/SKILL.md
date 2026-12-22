@@ -29,10 +29,17 @@ When the user prefers the browser, CLI auth is unavailable, or token publishing 
 - **GitHub Actions fields:** Provider `GitHub Actions`, Organization or user (`<owner>`), Repository (`<repo>`), Workflow filename (`<workflow.yml>`), Environment (if used), Allowed actions (`npm publish`).
 - **Lock down tokens (optional, browser-only):** Under Package Settings -> Publishing access, select **"Require two-factor authentication and disallow tokens"** once OIDC publishing is confirmed working.
 
-## Gotchas & CI reminders
+## Validate immediately (autonomous publish)
 
-- **48-hour expiration:** A newly created trusted publisher config expires **48 hours (2 days)** after creation if it has not completed a first successful CI publish. Remind the user to run a release pipeline within 48 hours to permanently validate it; if it expires, revoke and recreate it.
-- **CI requirements:** The CI job needs `npm >= 11.5.1` (with no `NPM_TOKEN` / `NODE_AUTH_TOKEN` set), plus OIDC tokens:
+- **48-hour expiration:** A newly created trusted publisher config expires **48 hours (2 days)** after creation if it has not completed a first successful CI publish. If it expires, revoke and recreate it.
+- **Publish autonomously once configured:** Do not stop after creating a new trusted publisher config. Immediately trigger a fresh CI release publish yourself (without waiting to be asked) so the config completes its first OIDC publish within the 48-hour window and becomes permanently validated:
+  - **GitLab CI (`glab`):** If the release job pushes version bumps/tags with `CI_JOB_TOKEN`, ensure `ci_push_repository_for_job_token_allowed` is `true` on the project (`glab api -X PUT projects/<encoded-path> -F ci_push_repository_for_job_token_allowed=true`). Trigger a pipeline on the default branch (`glab api -X POST projects/<encoded-path>/pipeline -f ref=main`), play any manual `release` job (`glab api -X POST projects/<encoded-path>/jobs/<job-id>/play`), and wait until it succeeds.
+  - **GitHub Actions (`gh`):** Trigger the release workflow (`gh workflow run <workflow.yml> --repo <owner/repo>`) and wait for the run to succeed.
+  - Confirm the new version appears on npm (`npm view <pkg> version` or `https://registry.npmjs.org/<encoded-pkg>/<version>`). If you lack permission to trigger CI, say so plainly and link the user directly to the pipeline page.
+
+## CI requirements
+
+- The CI job needs `npm >= 11.5.1` (with no `NPM_TOKEN` / `NODE_AUTH_TOKEN` set), plus OIDC tokens:
   - GitLab: `id_tokens: { NPM_ID_TOKEN: { aud: "npm:registry.npmjs.org" }, SIGSTORE_ID_TOKEN: { aud: sigstore } }` (must run on gitlab.com shared runners).
   - GitHub: `permissions: { id-token: write }`.
 
