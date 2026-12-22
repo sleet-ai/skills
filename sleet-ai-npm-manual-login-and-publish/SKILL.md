@@ -1,5 +1,5 @@
 ---
-name: sleet-ai-manual-npm-login-and-publish
+name: sleet-ai-npm-manual-login-and-publish
 description: Log in to npm and publish a package by hand, with the user approving each step in their browser. Use when a package has to be published outside the release pipeline, when the npm token is missing or expired, or when the user asks to publish manually.
 ---
 
