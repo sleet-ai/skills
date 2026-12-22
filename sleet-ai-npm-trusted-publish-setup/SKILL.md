@@ -11,7 +11,7 @@ description: Configure, inspect, or revoke npm OIDC Trusted Publishing for CI/CD
 
 ## CLI flow (preferred — single or bulk)
 
-- Every `npm trust` command (including `list` and `revoke`) triggers interactive browser 2FA (`https://www.npmjs.com/auth/cli/...`), so run them in `tmux` (see `sleet-ai-tmux`), never in a plain shell.
+- Every `npm trust` command (including `list` and `revoke`) triggers interactive browser 2FA (`https://www.npmjs.com/auth/cli/...`), so run them in `tmux` (see `sleet-ai-tmux`), never in a plain shell. Do not pipe stdout or wrap commands in `$(...)` when 2FA may be prompted — npm requires both `stdin` and `stdout` to be a TTY (`isTTY`) or it immediately fails with `EOTP`.
 - Validate flags locally without 2FA first using `--dry-run`:
   - GitLab: `npm trust gitlab <pkg> --project <group/project> --file .gitlab-ci.yml [--env <env>] --allow-publish --dry-run -y`
   - GitHub: `npm trust github <pkg> --repo <owner/repo> --file <workflow.yml> [--env <env>] --allow-publish --dry-run -y`
