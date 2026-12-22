@@ -1,24 +1,23 @@
 ---
 name: sleet-ai-npm-trusted-publish-setup
-description: Configure, inspect, or revoke npm OIDC Trusted Publishing for CI/CD (GitLab CI/CD, GitHub Actions, CircleCI) via the `npm trust` CLI (with browser 2FA approval) or by giving the user exact browser setup details. Use when setting up trusted publishing for an npm package, checking or replacing existing trusted publisher configs, or bulk-configuring packages in a suite.
+description: Configure, inspect, or revoke npm OIDC Trusted Publishing for CI/CD (GitLab CI/CD, GitHub Actions, CircleCI) via the `npm trust` CLI (with browser 2FA approval) or by giving the user exact browser setup details. Use when setting up trusted publishing for an npm package, or checking or replacing an existing trusted publisher config.
 ---
 
 ## Prerequisites
 
 - The package must **already exist on npm** (`npm view <pkg> version`). If it has not been published yet, publish the initial version first using `sleet-ai-npm-manual-login-and-publish`.
 - Requires `npm >= 11.15.0` (`npm --version`; or use `bunx npm@latest`) and an npm account with 2FA enabled (logged in via web auth, not a 2FA-bypass token).
-- Inspect each repo's `package.json` (`name`, `repository.url`) and CI file (`.gitlab-ci.yml` or `.github/workflows/<file>.yml`) first to collect the exact values: package name, provider, project/repo path, CI filename (basename only, never a path), and optional environment name.
+- Inspect the repo's `package.json` (`name`, `repository.url`) and CI file (`.gitlab-ci.yml` or `.github/workflows/<file>.yml`) first to collect the exact values: package name, provider, project/repo path, CI filename (basename only, never a path), and optional environment name.
 
-## CLI flow (preferred — single or bulk)
+## CLI flow (preferred)
 
-- Every `npm trust` command (including `list` and `revoke`) triggers interactive browser 2FA (`https://www.npmjs.com/auth/cli/...`), so run them in `tmux` (see `sleet-ai-tmux`), never in a plain shell. Do not pipe stdout or wrap commands in `$(...)` when 2FA may be prompted — npm requires both `stdin` and `stdout` to be a TTY (`isTTY`) or it immediately fails with `EOTP`.
+- Every `npm trust` command (including `list` and `revoke`) triggers interactive browser 2FA (`https://www.npmjs.com/auth/cli/...`), so run it in `tmux` (see `sleet-ai-tmux`), never in a plain shell. Do not pipe stdout or wrap the command in `$(...)` when 2FA may be prompted — npm requires both `stdin` and `stdout` to be a TTY (`isTTY`) or it immediately fails with `EOTP`.
 - Validate flags locally without 2FA first using `--dry-run`:
   - GitLab: `npm trust gitlab <pkg> --project <group/project> --file .gitlab-ci.yml [--env <env>] --allow-publish --dry-run -y`
   - GitHub: `npm trust github <pkg> --repo <owner/repo> --file <workflow.yml> [--env <env>] --allow-publish --dry-run -y`
   - CircleCI: `npm trust circleci <pkg> --org-id <uuid> --project-id <uuid> --pipeline-definition-id <uuid> --vcs-origin <provider/owner/repo> --allow-publish --dry-run -y`
 - Drop `--dry-run` and run in `tmux`. Capture the `https://www.npmjs.com/auth/cli/...` URL from the tmux pane, hand it to the user, and wait for their browser approval. Never ask the user to paste a token into chat.
-- **Bulk setup:** Loop over all packages in a single tmux script with `-y` and `sleep 2` between calls (to avoid rate limits). Tell the user to check **"Skip 2FA for 5 minutes"** on the first npm browser approval page so all remaining `npm trust` commands finish automatically without extra approvals.
-- **Inspect / replace:** npm allows only **one** trusted publisher config per package. Check existing configs with `npm trust list <pkg> --json`. To replace an existing or expired config, revoke it first (`npm trust revoke <pkg> --id=<trust-id>`), then create the new one.
+- **Inspect / replace:** npm allows only **one** trusted publisher config per package. Check the existing config with `npm trust list <pkg> --json`. To replace an existing or expired config, revoke it first (`npm trust revoke <pkg> --id=<trust-id>`), then create the new one.
 
 ## Browser setup (fallback & token lockdown)
 
